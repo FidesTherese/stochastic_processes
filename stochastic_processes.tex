@@ -1,0 +1,727 @@
+% =========================================================
+%  Stochastic Processes for Modeling and Finance
+%  Neurodiversity-Friendly Edition
+%  Intended Compiler: LuaLaTeX
+% =========================================================
+
+\documentclass[10pt]{ltjsbook}
+\usepackage{Common_Template}
+\pagestyle{fancy}
+    \lhead{Stochastic Processes for Modeling and Finance}
+    \rhead{Neurodiversity-Friendly Edition}
+\setlength{\headheight}{16pt} % Height of the Header
+\setlength{\headsep}{30pt} % Distance between the Header and the Text
+
+\begin{document}
+
+% =========================================================
+% TITLE PAGE
+% =========================================================
+
+\begin{titlepage}
+    \centering
+    \vspace*{3cm}
+
+    {\Huge \bfseries Stochastic Processes\\[0.4cm]}
+    {\LARGE for Modeling and Finance\\[1.5cm]}
+
+    {\Large A Neurodiversity-Friendly Introduction}
+
+    \vfill
+
+    {\large Intuition First \quad $\bullet$ \quad Example Driven \quad $\bullet$ \quad Applied Perspective}
+
+    \vspace{2cm}
+
+    {\large Compiled with LuaLaTeX}
+
+    \vfill
+
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =========================================================
+% PREFACE
+% =========================================================
+
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+This textbook is written for readers who want to understand stochastic processes without immediately entering a highly abstract mathematical framework.
+
+The primary goal is conceptual understanding.
+
+Many traditional textbooks introduce stochastic processes through heavy measure theory, long theorem-proof structures, and dense notation. While such approaches are mathematically rigorous, they can be difficult for many learners --- especially readers with ADHD, autism spectrum traits, working-memory sensitivity, or mathematical anxiety.
+
+This book therefore follows several principles:
+
+\begin{itemize}
+    \item Short conceptual sections
+    \item Frequent summaries and intuition checks
+    \item Minimal prerequisites
+    \item Applied examples from finance and statistics
+    \item Step-by-step derivations
+    \item Visual and geometric intuition whenever possible
+\end{itemize}
+
+This book is especially suitable for:
+
+\begin{itemize}
+    \item Students entering quantitative finance
+    \item Data science learners
+    \item Applied statistics students
+    \item Self-learners studying stochastic modeling
+    \item Readers who struggled with traditional probability textbooks
+\end{itemize}
+
+The emphasis is not on formal proof techniques.
+Instead, we focus on:
+
+\begin{center}
+\emph{understanding how randomness evolves through time.}
+\end{center}
+
+\newpage
+
+% =========================================================
+% CHAPTER 1
+% =========================================================
+
+\chapter{What Is a Stochastic Process?}
+
+\section{The Core Idea}
+
+A stochastic process is simply:
+
+\begin{center}
+\Large
+A random quantity that changes over time.
+\end{center}
+
+That is all.
+
+Many textbooks begin with complicated notation such as:
+
+\[
+\{X_t\}_{t \ge 0}
+\]
+
+This notation is important eventually, but we should first understand the intuition.
+
+Suppose we observe:
+
+\begin{itemize}
+    \item the stock price of a company,
+    \item the temperature of a city,
+    \item the number of customers entering a store,
+    \item the position of a particle,
+    \item or the number of packets arriving at a server.
+\end{itemize}
+
+These quantities all change over time.
+
+However, they do not change in a perfectly predictable way.
+
+There is randomness.
+
+A stochastic process is therefore a mathematical model for:
+
+\begin{center}
+\Large
+random evolution through time.
+\end{center}
+
+\section{A First Example: Stock Prices}
+
+Suppose a stock price behaves like this:
+
+\begin{center}
+\begin{tabular}{c|c}
+Time & Price \\
+\hline
+9:00 & 100 \\
+10:00 & 103 \\
+11:00 & 101 \\
+12:00 & 105
+\end{tabular}
+\end{center}
+
+The price changes over time.
+
+But we cannot predict it perfectly.
+
+Tomorrow the stock might:
+
+\begin{itemize}
+    \item increase,
+    \item decrease,
+    \item remain stable,
+    \item or fluctuate wildly.
+\end{itemize}
+
+This uncertainty is exactly why stochastic processes are useful.
+
+\section{Deterministic vs Stochastic}
+
+A deterministic system has no randomness.
+
+For example:
+
+\[
+y = 2x + 1
+\]
+
+If we know $x$, we know $y$ exactly.
+
+There is no uncertainty.
+
+By contrast, in a stochastic system:
+
+\[
+X_{t+1}
+\]
+
+cannot be predicted perfectly even if we know the present state.
+
+This distinction is extremely important.
+
+\section{Why Finance Uses Stochastic Processes}
+
+Financial markets are inherently uncertain.
+
+No one can perfectly predict:
+
+\begin{itemize}
+    \item stock prices,
+    \item exchange rates,
+    \item volatility,
+    \item interest rates,
+    \item or cryptocurrency prices.
+\end{itemize}
+
+Because of this, finance heavily relies on stochastic models.
+
+Some famous examples include:
+
+\begin{itemize}
+    \item Random walks
+    \item Brownian motion
+    \item Geometric Brownian motion
+    \item Poisson jump models
+    \item Stochastic volatility models
+\end{itemize}
+
+We will gradually build intuition for these models throughout this textbook.
+
+\section{Important Mental Picture}
+
+When studying stochastic processes, always imagine:
+
+\begin{center}
+\Large
+many possible futures.
+\end{center}
+
+A deterministic system has one future.
+
+A stochastic system has many possible futures.
+
+The mathematics of stochastic processes studies:
+
+\begin{itemize}
+    \item how these futures behave,
+    \item how likely they are,
+    \item and how uncertainty accumulates over time.
+\end{itemize}
+
+\section{Notation Without Fear}
+
+Now we introduce the notation slowly.
+
+A stochastic process is usually written as:
+
+\[
+\{X_t\}_{t \ge 0}
+\]
+
+This simply means:
+
+\begin{itemize}
+    \item $X$ is a random variable,
+    \item indexed by time $t$.
+\end{itemize}
+
+For each time:
+
+\[
+t = 0,1,2,3,\dots
+\]
+
+we obtain a random variable:
+
+\[
+X_0, X_1, X_2, X_3, \dots
+\]
+
+You should not think of this notation as scary.
+
+It is simply:
+
+\begin{center}
+\Large
+random variables evolving through time.
+\end{center}
+
+\section{Summary}
+
+In this chapter, we learned:
+
+\begin{itemize}
+    \item A stochastic process models randomness over time.
+    \item Finance and statistics rely heavily on stochastic models.
+    \item Deterministic systems differ from stochastic systems.
+    \item The notation $\{X_t\}_{t\ge0}$ represents time-indexed random variables.
+\end{itemize}
+
+\newpage
+
+% =========================================================
+% CHAPTER 2
+% =========================================================
+
+\chapter{Sample Paths and State Spaces}
+
+\section{One Process, Many Possible Paths}
+
+Imagine flipping a coin repeatedly.
+
+Suppose:
+
+\begin{itemize}
+    \item Heads means ``move up by 1''
+    \item Tails means ``move down by 1''
+\end{itemize}
+
+Starting from zero:
+
+\[
+X_0 = 0
+\]
+
+we might obtain:
+
+\[
+0,1,2,1,0,1,2
+\]
+
+or perhaps:
+
+\[
+0,-1,-2,-1,-2,-3
+\]
+
+Each realization is called a sample path.
+
+\section{The Meaning of a Sample Path}
+
+A sample path is:
+
+\begin{center}
+\Large
+one possible evolution of the process.
+\end{center}
+
+This idea is extremely important.
+
+When we define a stochastic process, we are not describing only one future.
+
+We are describing an entire universe of possible futures.
+
+\section{State Space}
+
+The state space is the set of values the process can take.
+
+For example:
+
+\begin{itemize}
+    \item Stock prices: positive real numbers
+    \item Coin-flip random walk: integers
+    \item Weather model: \{sunny, rainy, cloudy\}
+\end{itemize}
+
+The state space depends on the application.
+
+\section{Discrete and Continuous State Spaces}
+
+Some processes move among countable states.
+
+Example:
+
+\[
+\{-2,-1,0,1,2\dots\}
+\]
+
+These are discrete state spaces.
+
+Other processes can take any real value.
+
+Example:
+
+\[
+3.14159
+\]
+
+or:
+
+\[
+0.000183
+\]
+
+These are continuous state spaces.
+
+\section{Why This Matters in Finance}
+
+Financial prices are usually modeled using continuous state spaces.
+
+For example:
+
+\[
+S_t \in (0,\infty)
+\]
+
+because stock prices are positive real numbers.
+
+However, some financial models use discrete states.
+
+For example:
+
+\begin{itemize}
+    \item credit ratings,
+    \item market regimes,
+    \item or simplified binomial pricing models.
+\end{itemize}
+
+\section{Summary}
+
+Key ideas:
+
+\begin{itemize}
+    \item A sample path is one possible realization.
+    \item A stochastic process contains many possible paths.
+    \item The state space describes allowable values.
+    \item State spaces may be discrete or continuous.
+\end{itemize}
+
+\newpage
+
+% =========================================================
+% CHAPTER 3
+% =========================================================
+
+\chapter{Random Walks}
+
+\section{The Simplest Important Process}
+
+The random walk is one of the most important stochastic processes.
+
+It is simple.
+
+But surprisingly powerful.
+
+Many advanced models are built from it.
+
+\section{Definition}
+
+Suppose we repeatedly flip a fair coin.
+
+Define:
+
+\[
+X_n =
+\begin{cases}
++1 & \text{with probability } 0.5 \\
+-1 & \text{with probability } 0.5
+\end{cases}
+\]
+
+Then define:
+
+\[
+S_n = X_1 + X_2 + \cdots + X_n
+\]
+
+This is called a random walk.
+
+\section{Interpretation}
+
+At each step:
+
+\begin{itemize}
+    \item move upward with probability 0.5,
+    \item move downward with probability 0.5.
+\end{itemize}
+
+The path evolves randomly.
+
+\section{Why Random Walks Matter}
+
+Random walks appear everywhere:
+
+\begin{itemize}
+    \item stock prices,
+    \item particle motion,
+    \item gambling,
+    \item queueing systems,
+    \item machine learning,
+    \item and statistical physics.
+\end{itemize}
+
+Most importantly:
+
+\begin{center}
+\Large
+Brownian motion can be viewed as a continuous-time limit of random walks.
+\end{center}
+
+This connection is fundamental.
+
+\section{Expected Value}
+
+Suppose:
+
+\[
+E[X_i]=0
+\]
+
+Then:
+
+\[
+E[S_n]=0
+\]
+
+This means:
+
+\begin{center}
+\Large
+on average, the process does not drift upward or downward.
+\end{center}
+
+\section{Variance}
+
+Although the mean remains zero, uncertainty grows over time.
+
+For independent steps:
+
+\[
+\mathrm{Var}(S_n)=n
+\]
+
+This is extremely important.
+
+The uncertainty grows with time.
+
+This idea appears constantly in finance.
+
+\section{Intuition Box}
+
+A common beginner misunderstanding is:
+
+\begin{quote}
+``If the average is zero, then the process should stay near zero.''
+\end{quote}
+
+This is false.
+
+Even when the mean remains zero:
+
+\begin{center}
+\Large
+uncertainty keeps expanding.
+\end{center}
+
+The paths spread outward over time.
+
+\section{Connection to Markets}
+
+Early financial theory modeled stock prices using random walks.
+
+The core intuition was:
+
+\begin{quote}
+Future price changes are difficult to predict.
+\end{quote}
+
+Although modern finance uses more sophisticated models, the random walk remains foundational.
+
+\section{Summary}
+
+We learned:
+
+\begin{itemize}
+    \item A random walk evolves by random steps.
+    \item The expected position may stay constant.
+    \item Variance grows over time.
+    \item Random walks are foundational in finance.
+\end{itemize}
+
+\newpage
+
+% =========================================================
+% CHAPTER 4
+% =========================================================
+
+\chapter{Markov Chains}
+
+\section{The Markov Property}
+
+One of the most important ideas in stochastic processes is:
+
+\begin{center}
+\Large
+The future depends only on the present.
+\end{center}
+
+This is called the Markov property.
+
+Informally:
+
+\begin{quote}
+The process ``forgets'' the distant past.
+\end{quote}
+
+\section{A Weather Example}
+
+Suppose weather can be:
+
+\begin{itemize}
+    \item Sunny
+    \item Rainy
+\end{itemize}
+
+Maybe:
+
+\begin{itemize}
+    \item Sunny days tend to remain sunny
+    \item Rainy days tend to remain rainy
+\end{itemize}
+
+We can model this using transition probabilities.
+
+\section{Transition Matrix}
+
+Example:
+
+\[
+P=
+\begin{bmatrix}
+0.8 & 0.2 \\
+0.3 & 0.7
+\end{bmatrix}
+\]
+
+Interpretation:
+
+\begin{itemize}
+    \item If today is sunny:
+    \begin{itemize}
+        \item 80\% chance tomorrow is sunny
+        \item 20\% chance tomorrow is rainy
+    \end{itemize}
+
+    \item If today is rainy:
+    \begin{itemize}
+        \item 30\% chance tomorrow is sunny
+        \item 70\% chance tomorrow is rainy
+    \end{itemize}
+\end{itemize}
+
+\section{Why Markov Models Matter}
+
+Markov models are used in:
+
+\begin{itemize}
+    \item finance,
+    \item reinforcement learning,
+    \item search engines,
+    \item statistical physics,
+    \item speech recognition,
+    \item genetics.
+\end{itemize}
+
+In finance, regime-switching models often use Markov chains.
+
+For example:
+
+\begin{itemize}
+    \item bull market,
+    \item bear market,
+    \item high volatility,
+    \item low volatility.
+\end{itemize}
+
+\section{Stationary Distribution}
+
+Some Markov chains eventually stabilize statistically.
+
+This does not mean the chain stops moving.
+
+Instead:
+
+\begin{center}
+\Large
+the long-run probabilities stabilize.
+\end{center}
+
+This idea is important in:
+
+\begin{itemize}
+    \item Monte Carlo methods,
+    \item Bayesian statistics,
+    \item PageRank,
+    \item and modern machine learning.
+\end{itemize}
+
+\section{Summary}
+
+Key ideas:
+
+\begin{itemize}
+    \item Markov chains satisfy the Markov property.
+    \item The future depends only on the present state.
+    \item Transition matrices describe movement probabilities.
+    \item Long-run behavior can stabilize statistically.
+\end{itemize}
+
+\newpage
+
+% =========================================================
+% FUTURE CHAPTER ROADMAP
+% =========================================================
+
+\chapter*{Roadmap of Remaining Topics}
+\addcontentsline{toc}{chapter}{Roadmap of Remaining Topics}
+
+The remainder of this textbook will cover:
+
+\begin{itemize}
+    \item Poisson processes
+    \item Exponential waiting times
+    \item Brownian motion
+    \item Continuous-time stochastic processes
+    \item Geometric Brownian motion
+    \item Stochastic differential equations
+    \item Monte Carlo simulation
+    \item Introductory quantitative finance applications
+\end{itemize}
+
+The central philosophy remains:
+
+\begin{center}
+\Large
+understand first, formalize later.
+\end{center}
+
+\end{document}
+```
